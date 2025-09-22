@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Hello</title>
+<style>
+  body {
+    background-color: white;
+    color: black;
+    font-size: 18px;
+    line-height: 1.6;
+    margin: 0;
+    padding: 20px;
+    position: relative;
+    min-height: 100vh;
+    font-family: sans-serif;
+  }
+  #content {
+    max-width: 700px;
+    margin: 0 auto;
+  }
+  .star {
+    position: fixed;
+    color: yellow;
+    font-size: 24px;
+    pointer-events: none;
+    user-select: none;
+    opacity: 0.8;
+    animation: starTwinkle 2s infinite alternate;
+  }
+  @keyframes starTwinkle {
+    0% {opacity: 0.6;}
+    100% {opacity: 1;}
+  }
+  hr {
+    border: none;
+    border-top: 1px solid #ccc;
+    margin: 20px 0;
+  }
+</style>
+</head>
+<body>
+<div id="content">
+  <h2>These are my references</h2>
+  <p>&nbsp;</p>
+  <p><a href="https://www.eye-iwama.com/2024/11/17/%E3%82%A4%E3%83%A9%E3%82%B9%E3%83%88%E3%82%92%E6%8F%8F%E3%81%8F%E4%BD%9C%E6%A5%AD%E7%94%A8%E3%82%81%E3%81%8C%E3%81%AD/" target="_blank" rel="noopener noreferrer">https://www.eye-iwama.com/2024/11/17/イラストを描く作業用めがね</a></p>
+  <p><a href="https://www.responsibletravel.org/us-cuba-policy-timeline/" target="_blank" rel="noopener noreferrer">https://www.responsibletravel.org/us-cuba-policy-timeline/</a></p>
+  <p><a href="https://saudiarabia.un.org/en/about/about-the-un" target="_blank" rel="noopener noreferrer">https://saudiarabia.un.org/en/about/about-the-un</a></p>
+  <p><a href="https://www.e-begin.jp/article/3841/" target="_blank" rel="noopener noreferrer">https://www.e-begin.jp/article/3841/</a></p>
+
+  <hr>
+
+  <p><a href="https://pixta.jp/illustration/84693131" target="_blank" rel="noopener noreferrer">https://pixta.jp/illustration/84693131</a></p>
+  <p><a href="https://diamond.jp/articles/-/319486" target="_blank" rel="noopener noreferrer">https://diamond.jp/articles/-/319486</a></p>
+  <p><a href="https://www.istockphoto.com/jp/search/2/image?mediatype=illustration&phrase=%E5%85%89%E3%80%80%E6%94%BE%E5%B0%84" target="_blank" rel="noopener noreferrer">https://www.istockphoto.com/jp/search/2/image?mediatype=illustration&phrase=光　放射</a></p>
+  <p><a href="https://jp.freepik.com/free-vector/airplane-transparent-background_2175944.htm" target="_blank" rel="noopener noreferrer">https://jp.freepik.com/free-vector/airplane-transparent-background_2175944.htm</a></p>
+  <p><a href="https://www.arukikata.co.jp/webmagazine/255937/" target="_blank" rel="noopener noreferrer">https://www.arukikata.co.jp/webmagazine/255937/</a></p>
+  <p><a href="https://www.acornwelding.com/blog/post/aircraft-fuel-tank-types-important-facts" target="_blank" rel="noopener noreferrer">https://www.acornwelding.com/blog/post/aircraft-fuel-tank-types-important-facts</a></p>
+
+  <hr>
+
+  <p><a href="https://www.iom.int/fundamentals-migration#:~:text=World%20Migration%20Report" target="_blank" rel="noopener noreferrer">https://www.iom.int/fundamentals-migration#:~:text=World%20Migration%20Report</a></p>
+  <p><a href="https://diplomatie.belgium.be/en/policy/policy-areas/highlighted/10-facts-about-migration-you-did-not-know-yet" target="_blank" rel="noopener noreferrer">https://diplomatie.belgium.be/en/policy/policy-areas/highlighted/10-facts-about-migration-you-did-not-know-yet</a></p>
+  <p><a href="https://kotobank.jp/word/%E8%8C%B6%E8%89%B2-192866" target="_blank" rel="noopener noreferrer">https://kotobank.jp/word/茶色-192866</a></p>
+</div>
+
+<script>
+  const maxStars = 20;
+  const stars = [];
+
+  function createStar(x, y) {
+    const star = document.createElement('div');
+    star.className = 'star';
+    star.textContent = '⭐';
+    star.style.left = x + 'px';
+    star.style.top = y + 'px';
+    document.body.appendChild(star);
+    stars.push(star);
+  }
+
+  function onScroll() {
+    while (stars.length > maxStars) {
+      const oldStar = stars.shift();
+      oldStar.remove();
+    }
+
+    if (Math.random() < 0.3) {
+      const x = Math.random() * window.innerWidth;
+      const y = window.scrollY + window.innerHeight - 40;
+      createStar(x, y);
+    }
+  }
+
+  window.addEventListener('scroll', onScroll);
+</script>
+</body>
+</html>
